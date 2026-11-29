@@ -2353,6 +2353,7 @@ button.btn-ghost { border: 2px solid var(--old-rose); }
   inset: 0;
   z-index: 2000;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* lets the window shrink to the screen (phones) */
   place-items: center;
   padding: 20px;
   background: rgba(59, 43, 50, .35);
@@ -2366,9 +2367,9 @@ body.modal-open { overflow: hidden; }
 
 .modal-card {
   position: relative;
-  width: 900px;
-  max-width: 100%;
+  width: min(900px, 100%);
   max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);   /* phones: the visible height, without the browser bars */
   overflow-y: auto;
   padding: clamp(22px, 3vw, 40px);
   border-radius: 35px;
@@ -2394,6 +2395,24 @@ body.modal-open { overflow: hidden; }
 
 .modal-info { margin-bottom: 18px; font-size: 1.15rem !important; }
 .modal .booking-summary { margin-top: 20px; }
+
+/* phones: the reschedule window uses almost the whole screen and a compact calendar */
+@media (max-width: 640px) {
+  .modal { padding: 10px; }
+  .modal-card {
+    padding: 22px 14px 18px;
+    border-radius: 24px;
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .modal-close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 1.5rem; }
+  .modal .panel-title { padding-right: 40px; }
+  .modal-info { font-size: 1rem !important; margin-bottom: 12px; }
+  .modal .cal { padding: 12px 8px; border-radius: 20px; }
+  .modal .cal-day { font-size: 1rem; }
+  .modal .slots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .modal .slot { padding: 9px 4px; font-size: 1rem; }
+}
 
 /* dermalytics */
 .upload-zone {
