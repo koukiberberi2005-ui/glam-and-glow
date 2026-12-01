@@ -2908,6 +2908,15 @@ body.modal-open { overflow: hidden; }
   color: var(--dark-text);
 }
 
+/* "Try Dermalytics" stays together on its own line; the name in the brand pink */
+.derm-try { white-space: nowrap; }
+.derm-name {
+  background: linear-gradient(90deg, var(--old-rose), var(--rose-kiss));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .derm-promo-text .derm-lead { font-size: 1.25rem; line-height: 1.55; margin-bottom: 18px; }
 
 .derm-steps { list-style: none; display: grid; gap: 12px; margin-bottom: 6px; }
