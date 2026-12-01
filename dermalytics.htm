@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dermalytics · Glam & Glow</title>
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 
 <body>
@@ -41,6 +41,16 @@
 
   <main class="page-content narrow">
 
+    <!-- IMPORTANT: shown first, before any upload -->
+    <div class="notice notice--info notice--lead" role="note">
+      <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span>
+      <div>
+        <p class="notice-title">Important: this is not a medical diagnosis</p>
+        <p class="notice-text">Dermalytics gives an automated suggestion. It can be wrong and does not replace an examination by a specialist or a doctor.
+          If a spot changes quickly, bleeds, hurts or worries you, please see a dermatologist.</p>
+      </div>
+    </div>
+
     <!-- VISITORS -->
     <section class="panel center" id="signed-out" hidden>
       <h2 class="panel-title">Sign in to use Dermalytics</h2>
@@ -76,7 +86,21 @@
         </div>
 
         <button type="submit" class="btn-glow" id="analyze-btn">Analyze My Skin</button>
-        <p class="form-note" id="form-note"></p>
+
+        <!-- shown while the photo is being analysed -->
+        <div class="notice notice--status" id="analyze-status" role="status" aria-live="polite" hidden>
+          <span class="notice-spinner" aria-hidden="true"></span>
+          <div>
+            <p class="notice-title">Analyzing your photo&hellip;</p>
+            <p class="notice-text">This usually takes a few seconds. Please keep this page open.</p>
+          </div>
+        </div>
+
+        <!-- problems (no photo, not skin, service down...) -->
+        <div class="notice notice--error" id="form-note" role="alert" hidden>
+          <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></svg></span>
+          <div><p class="notice-text" id="form-note-text"></p></div>
+        </div>
       </form>
     </section>
 
@@ -86,17 +110,29 @@
       <div class="result-layout">
         <img id="result-photo" alt="Analyzed photo" />
         <div>
+          <!-- possible mole / skin cancer: shown first, before the suggestions -->
+          <div class="notice notice--warn" id="specialist-note" role="alert" hidden>
+            <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></svg></span>
+            <div>
+              <p class="notice-title">Please have this spot checked</p>
+              <p class="notice-text">Some features in this photo can look like a mole or skin lesion that should be checked.
+                Please see a dermatologist soon, or message us on WhatsApp so we can advise you.</p>
+              <a class="notice-action" href="https://wa.me/96176787113" target="_blank" rel="noopener" data-track="WhatsApp">Message us on WhatsApp</a>
+            </div>
+          </div>
+
           <p class="result-label">AI suggestion</p>
           <p class="result-intro">Based on your photo, the condition <strong>may be one of these three</strong>:</p>
           <ul class="result-list" id="result-list"></ul>
-          <p class="result-caution">
-            This is an automated AI prediction, not a diagnosis. It can be wrong, and your skin may have
-            a condition that is not on this list. Only a specialist who examines your skin can confirm it.
-          </p>
-          <p class="review-note" id="specialist-note" hidden>
-            Some features in this photo can look like a mole or skin lesion that should be checked.
-            Please see a dermatologist soon, or message us on WhatsApp so we can advise you.
-          </p>
+
+          <div class="notice notice--info" role="note">
+            <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span>
+            <div>
+              <p class="notice-title">An AI suggestion, not a diagnosis</p>
+              <p class="notice-text">It can be wrong, and your skin may have a condition that is not on this list.
+                Only a specialist who examines your skin can confirm it.</p>
+            </div>
+          </div>
         </div>
       </div>
       <div class="panel-actions">
@@ -104,12 +140,6 @@
         <button type="button" class="btn-ghost" id="again">Analyze Another Photo</button>
       </div>
     </section>
-
-    <p class="disclaimer">
-      <strong>Important:</strong> Dermalytics is an automated recommendation, not a medical diagnosis.
-      It can be wrong and does not replace an examination by a specialist or a doctor.
-      If a spot changes quickly, bleeds, hurts or worries you, please see a dermatologist.
-    </p>
 
   </main>
 
@@ -143,19 +173,35 @@
     var uploadZone = document.getElementById("upload-zone");
     var uploadText = document.getElementById("upload-text");
     var note = document.getElementById("form-note");
+    var noteText = document.getElementById("form-note-text");
+    var statusBox = document.getElementById("analyze-status");
+
+    /* a problem message in the red notice under the button ("" hides it) */
+    function showProblem(message) {
+      noteText.textContent = message;
+      note.hidden = !message;
+    }
+
+    /* the "Analyzing your photo..." notice + a busy button */
+    function setBusy(busy) {
+      statusBox.hidden = !busy;
+      analyzeBtn.disabled = busy;
+      analyzeBtn.textContent = busy ? "Analyzing\u2026" : "Analyze My Skin";
+      if (busy) statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     var analyzeBtn = document.getElementById("analyze-btn");
     var file = null;
 
     /* ===================== CHOOSING A PHOTO ===================== */
     function useFile(chosen) {
-      note.textContent = "";
+      showProblem("");
       if (!chosen) return;
       if (["image/jpeg", "image/png"].indexOf(chosen.type) === -1) {
-        note.textContent = "Please choose a JPG or PNG photo.";
+        showProblem("Please choose a JPG or PNG photo.");
         return;
       }
       if (chosen.size > MAX_SIZE) {
-        note.textContent = "This photo is larger than 5 MB. Please choose a smaller one.";
+        showProblem("This photo is larger than 5 MB. Please choose a smaller one.");
         return;
       }
       file = chosen;
@@ -183,14 +229,14 @@
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
 
-      if (!file) { note.textContent = "Please choose a photo first."; return; }
-      if (!document.getElementById("consent").checked) { note.textContent = "Please accept that the photo is saved to your account."; return; }
+      if (!file) { showProblem("Please choose a photo first."); return; }
+      if (!document.getElementById("consent").checked) { showProblem("Please tick the box to agree that the photo is saved to your account."); return; }
 
       var session = await getSession();
       if (!session) { location.href = "signin.htm?next=dermalytics.htm"; return; }
 
-      analyzeBtn.disabled = true;
-      note.textContent = "Analyzing your photo… this can take a few seconds.";
+      showProblem("");
+      setBusy(true);
 
       var body = new FormData();
       body.append("image", file);
@@ -203,17 +249,18 @@
         });
         var data = await response.json();
         if (!response.ok) throw new Error(data.detail || "The analysis failed.");
+        setBusy(false);
         showResult(data);
       } catch (err) {
-        note.textContent = (err.message === "Failed to fetch")
-          ? "The analysis service is not reachable right now. Please try again later."
-          : err.message;
+        setBusy(false);
+        showProblem((err.message === "Failed to fetch")
+          ? "The analysis service is not reachable right now. Please try again in a moment."
+          : err.message);
       }
-      analyzeBtn.disabled = false;
     });
 
     function showResult(data) {
-      note.textContent = "";
+      showProblem("");
       document.getElementById("result-photo").src = preview.src;
       document.getElementById("specialist-note").hidden = !data.see_specialist;
 
