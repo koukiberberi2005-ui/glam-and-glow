@@ -38,6 +38,13 @@ body {
   overflow-x: hidden;
 }
 
+/* Nothing may stick out sideways: otherwise phones let you zoom out to the wider page and it
+   does not snap back. "clip" on html + body cuts the overflow without creating a scroll box
+   (the sticky header and the page scrolling keep working); old browsers keep the line above. */
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+}
+
 section[id] {
   scroll-margin-top: var(--header-h, 100px);   /* menu links land the section just below the header */
 }
@@ -80,6 +87,12 @@ p {
 .js .reveal.reveal-left  { transform: translateX(-60px); }
 .js .reveal.reveal-right { transform: translateX(60px); }
 .js .reveal.reveal-zoom  { transform: scale(.88); }
+
+/* phones: slide in from below, never from outside the screen's sides */
+@media (max-width: 768px) {
+  .js .reveal.reveal-left,
+  .js .reveal.reveal-right { transform: translateY(40px); }
+}
 
 .js .reveal.visible {
   opacity: 1;
