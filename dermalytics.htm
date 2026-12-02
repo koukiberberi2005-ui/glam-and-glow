@@ -65,6 +65,16 @@
     <section class="panel" id="analyzer" hidden>
       <h2 class="panel-title">Upload a Photo</h2>
 
+      <!-- the model only knows skin conditions: say so before the visitor chooses a photo -->
+      <div class="notice notice--info" role="note">
+        <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span>
+        <div>
+          <p class="notice-title">Only for a skin concern</p>
+          <p class="notice-text">Dermalytics recognises skin conditions, so it cannot analyse clear, healthy skin.
+            Please use it only for a spot, rash or other change on your skin.</p>
+        </div>
+      </div>
+
       <form id="analyze-form" novalidate>
         <label class="upload-zone" id="upload-zone">
           <input type="file" id="photo" accept="image/jpeg,image/png" />
