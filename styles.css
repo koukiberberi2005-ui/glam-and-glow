@@ -3203,7 +3203,10 @@ body.modal-open { overflow: hidden; }
   background: var(--soft-white);
 }
 
-.dashboard-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* The secure embed always shows its page tabs at the bottom and the folded "Filters" strip on the right.
+   The frame is drawn a little bigger than its box so those two strips fall outside and are hidden,
+   while the report itself keeps the same size. */
+.dashboard-frame iframe { display: block; width: calc(100% + 34px); height: calc(100% + 40px); border: 0; }
 
 @media (max-width: 767px) {
   .dashboard-frame { aspect-ratio: auto; height: 75vh; }
