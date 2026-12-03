@@ -24,7 +24,7 @@
           <li><a href="#about">About Us</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#gallery">Gallery</a></li>
-          <li><a href="dermalytics.htm">Dermalytics</a></li>
+          <li><a href="#dermalytics">Dermalytics</a></li>
           <li><a href="#bookings">Bookings</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="signin.htm" class="nav-cta">Sign in</a></li>
@@ -41,7 +41,7 @@
     <span class="hero-blob blob-2"></span>
 
     <div class="overlay-text">
-      <a href="dermalytics.htm" class="hero-new" data-track="Hero: Try Dermalytics"><b>New</b> Try Dermalytics, our AI skin check <span aria-hidden="true">&rarr;</span></a>
+      <a href="dermalytics-model.htm" class="hero-new" data-track="Hero: Try Dermalytics"><b>New</b> Try Dermalytics, our AI skin check <span aria-hidden="true">&rarr;</span></a>
       <span class="hero-eyebrow">Medical Skincare Clinic · Kaslik</span>
       <h2>
         <span class="line">Your Skin,</span>
@@ -408,7 +408,7 @@
 
   <!--------------------------------------------------------- DERMALYTICS PROMO --------------------------------------------------------->
   <!-- Invites visitors to try the AI skin check. The phone is drawn with HTML/CSS (a mock-up of the result screen). -->
-  <section class="derm-promo" id="dermalytics-promo">
+  <section class="derm-promo" id="dermalytics">
     <div class="derm-promo-inner">
 
       <div class="phone reveal reveal-left" role="img" aria-label="Dermalytics on a phone: a close-up photo of the skin and three possible conditions">
@@ -447,7 +447,7 @@
         </div>
 
         <div class="derm-actions reveal">
-          <a href="dermalytics.htm" class="btn-glow" data-track="Section: Try Dermalytics">Try Dermalytics</a>
+          <a href="dermalytics-model.htm" class="btn-glow" data-track="Section: Try Dermalytics">Try Dermalytics</a>
           <span class="derm-small">Free with your Glam &amp; Glow account</span>
         </div>
       </div>
@@ -725,6 +725,13 @@
         heroImg.style.transform = "translateY(" + y * 0.3 + "px)";
       }
       updateActiveLink();
+    });
+
+    /* arriving from another page with a section in the address (index.html#dermalytics, #bookings ...):
+       the browser jumps before the page has its final height, so jump again once everything is loaded */
+    window.addEventListener("load", function () {
+      var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
     });
 
     /* ===================== MOBILE MENU ===================== */

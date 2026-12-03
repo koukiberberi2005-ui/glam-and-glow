@@ -22,7 +22,7 @@ var GGTrack = (function () {
   var lastTick = Date.now();
   var lastActivity = Date.now();
 
-  /* "/my-repo/index.html" → "/",  "/my-repo/dermalytics.htm" → "/dermalytics" */
+  /* "/my-repo/index.html" → "/",  "/my-repo/dermalytics-model.htm" → "/dermalytics-model" */
   function pageUrl() {
     var file = location.pathname.split("/").pop().replace(/\.html?$/, "");
     return file === "" || file === "index" ? "/" : "/" + file;
