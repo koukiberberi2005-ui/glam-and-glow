@@ -3560,6 +3560,10 @@ body.modal-open { overflow: hidden; }
 
   .timeline li:hover { translate: none; }
 
+  /* the cards scroll sideways here: show them all at once, so a card swiped into view
+     is already there instead of fading/sliding in (looked like flicker and overlap) */
+  .js .timeline li.reveal { opacity: 1; transform: none; transition: none; }
+
   .timeline li::before {
     content: counter(step, decimal-leading-zero);
     left: auto;
@@ -3684,6 +3688,13 @@ body.modal-open { overflow: hidden; }
   .stat-number { margin-bottom: 0; font-size: 2.2rem; }
 
   .stat small { font-size: .95rem; letter-spacing: .08em; }
+
+  /* admin day figures: two tiles per row, so the number stays above its label (fits "$105 COLLECTED");
+     the odd last tile ("To confirm") takes the full row instead of leaving a gap */
+  .admin-stats .stat { display: block; padding: 14px 6px; }
+  .admin-stats .stat-number { margin-bottom: 4px; font-size: 2rem; }
+  .admin-stats .stat small { font-size: .8rem; letter-spacing: .05em; }
+  .admin-stats .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .sub-title { font-size: 2.6rem; }
 
