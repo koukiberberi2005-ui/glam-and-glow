@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dermalytics · Glam & Glow</title>
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 
 <body>
@@ -36,7 +36,7 @@
   <section class="page-hero">
     <span class="hero-eyebrow">AI Skin Analysis</span>
     <h1 class="page-title">Dermalytics</h1>
-    <p class="page-subtitle">Upload a clear photo of the skin area that concerns you and get an instant indication of what it may be.</p>
+    <p class="page-subtitle">Upload a clear close-up photo of the skin area that concerns you and get an instant indication of what it may be.</p>
   </section>
 
   <main class="page-content narrow">
@@ -65,26 +65,30 @@
     <section class="panel" id="analyzer" hidden>
       <h2 class="panel-title">Upload a Photo</h2>
 
-      <!-- the model only knows skin conditions: say so before the visitor chooses a photo -->
-      <div class="notice notice--info" role="note">
-        <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span>
-        <div>
-          <p class="notice-title">Only for a skin concern</p>
-          <p class="notice-text">Dermalytics recognises skin conditions, so it cannot analyse clear, healthy skin.
-            Please use it only for a spot, rash or other change on your skin.</p>
-        </div>
-      </div>
-
-      <form id="analyze-form" novalidate>
+      <!-- two columns like the result: the photo on the left, the notice, tips and button on the right -->
+      <form id="analyze-form" class="analyze-layout" novalidate>
         <label class="upload-zone" id="upload-zone">
           <input type="file" id="photo" accept="image/jpeg,image/png" />
           <img id="preview" alt="Selected photo" hidden />
           <span id="upload-text"><strong>Choose a photo</strong> or drop it here<br><small>JPG or PNG, up to 5 MB</small></span>
         </label>
 
+        <div class="analyze-side">
+        <!-- the model only knows skin conditions: say so before the visitor chooses a photo -->
+        <div class="notice notice--info" role="note">
+          <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span>
+          <div>
+            <p class="notice-title">Only for a skin concern</p>
+            <p class="notice-text">Dermalytics recognises skin conditions, so it cannot analyse clear, healthy skin.
+              Please use it only for a spot, rash or other change on your skin.</p>
+          </div>
+        </div>
+
+        <!-- the model works best on close-ups of the affected area, not on whole-face photos -->
         <ul class="tips">
+          <li><strong>Take a close-up of the affected area only</strong>, not your whole face</li>
+          <li>The spot or rash should fill most of the photo, in focus</li>
           <li>Use daylight or bright, even light</li>
-          <li>Take the photo close, with the area in focus</li>
           <li>No filters, make-up or editing</li>
         </ul>
 
@@ -110,6 +114,7 @@
         <div class="notice notice--error" id="form-note" role="alert" hidden>
           <span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></svg></span>
           <div><p class="notice-text" id="form-note-text"></p></div>
+        </div>
         </div>
       </form>
     </section>

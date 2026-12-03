@@ -2514,6 +2514,27 @@ body.modal-open { overflow: hidden; }
 
 .form-options a { white-space: nowrap; }
 
+/* upload step: same two columns as the result (photo left, notice + tips + button right) */
+.analyze-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.analyze-layout .upload-zone {
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 18px;
+  font-size: 1.1rem;
+}
+
+.analyze-layout .upload-zone img { max-width: 100%; max-height: 170px; }
+
+.analyze-side > .notice:first-child { margin-top: 0; }
+.analyze-side .tips { flex-direction: column; gap: 4px; margin: 14px 0; }
+.analyze-side .form-options { margin-bottom: 18px; }
+
 .result-layout {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -3397,6 +3418,10 @@ body.modal-open { overflow: hidden; }
   .result-layout { grid-template-columns: 1fr; }
 
   .result-layout img { max-width: 260px; margin: 0 auto; }
+
+  /* phones and small tablets: the upload step stacks again, photo box as before */
+  .analyze-layout { grid-template-columns: 1fr; }
+  .analyze-layout .upload-zone { aspect-ratio: auto; min-height: 220px; }
 
   .appt-card,
   .account-grid .appt-card { grid-template-columns: 1fr; }
