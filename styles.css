@@ -3290,6 +3290,18 @@ body.modal-open { overflow: hidden; }
   color: var(--old-rose);
 }
 
+/* one-line notice that the website records its use (details in Terms & Privacy) */
+.site-footer .footer-note {
+  margin-top: 6px;
+  font-size: .85rem;
+  opacity: .85;
+}
+
+.site-footer .footer-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ================================================================ RESPONSIVE ================================================================ */
 /* Breakpoints: 1200 / 992 (tablet) / 640 (phones).
    Hero, Services and Gallery have no breakpoints: same layout everywhere, scaled with the screen. */

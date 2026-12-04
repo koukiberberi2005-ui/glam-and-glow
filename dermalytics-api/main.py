@@ -6,6 +6,7 @@ POST /predict
     header "Authorization: Bearer ..."  the visitor's Supabase sign-in token
 
     1. checks the sign-in token with Supabase (only signed-in customers may use it)
+       and the daily limit of analyses per account (MAX_DAILY_ANALYSES, 10 by default)
     2. runs the trained model through model/predict.py (the same code as in Colab)
     3. stores the photo in the private "skin-images" bucket and the result in the
        database (function save_skin_analysis -> IMAGE_UPLOADS + ML_CLASSIFICATIONS)
@@ -92,6 +93,18 @@ def predict(image: UploadFile = File(...), authorization: str = Header(None)):
         user = None
     if user is None:
         raise HTTPException(401, "Your session has expired. Please sign in again.")
+
+    # daily limit per account (database function analyses_left_today, security_limits.sql).
+    # If the check itself fails, the analysis is still allowed: the limit protects the
+    # service, it must never block a real client because of a technical problem.
+    try:
+        left = supabase.rpc("analyses_left_today", {"p_auth_id": user.id}).execute().data
+    except Exception as err:
+        print("Daily limit check failed:", repr(err), flush=True)
+        left = None
+    if left == 0:
+        raise HTTPException(429, "You have reached today's limit of skin analyses. "
+                                 "Please try again tomorrow, or book a consultation with the clinic.")
 
     # 2. is it a usable photo?
     data = image.file.read(MAX_BYTES + 1)
