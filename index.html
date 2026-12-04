@@ -963,9 +963,12 @@
       });
 
       if (result.error) {
+        /* reload the free times first: reloading clears the summary, so the
+           message is shown after it, otherwise the client would never see it */
         chosen.slot = null;
-        renderSummary(errorMessage(result.error));
-        slotPicker.refresh();
+        var message = errorMessage(result.error);
+        await slotPicker.refresh();
+        renderSummary(message);
         return;
       }
 

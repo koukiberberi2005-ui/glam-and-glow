@@ -70,16 +70,16 @@
 
           <div class="form-row">
             <div class="input-box">
-              <label for="gender">Gender <small>(optional)</small></label>
-              <select id="gender">
-                <option value="">Prefer not to say</option>
+              <label for="gender">Gender</label>
+              <select id="gender" required>
+                <option value="">Choose…</option>
                 <option value="Female">Female</option>
                 <option value="Male">Male</option>
               </select>
             </div>
             <div class="input-box">
-              <label for="dob">Date of Birth <small>(optional)</small></label>
-              <input type="date" id="dob" />
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" required />
             </div>
           </div>
 
@@ -204,8 +204,16 @@
       if (first === "" || last === "") { note.textContent = "Please enter your first and last name."; return; }
       if (phone.replace(/[^0-9]/g, "").length < 8) { note.textContent = "Please enter a valid phone number."; return; }
 
-      var gender = document.getElementById("gender").value || null;
-      var dob = document.getElementById("dob").value || null;
+      var gender = document.getElementById("gender").value;
+      var dob = document.getElementById("dob").value;
+
+      /* same rules as the sign-up form: both are required */
+      if (gender !== "Female" && gender !== "Male") { note.textContent = "Please choose your gender."; return; }
+      var tenYearsAgo = new Date(); tenYearsAgo.setFullYear(tenYearsAgo.getFullYear() - 10);
+      if (!dob || dob < "1900-01-01" || new Date(dob + "T00:00:00") > tenYearsAgo) {
+        note.textContent = dob ? "Please enter a valid date of birth." : "Please enter your date of birth.";
+        return;
+      }
 
       /* age is worked out from the date of birth by the database */
       var result = await sb.from("customers")
