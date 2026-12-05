@@ -64,6 +64,7 @@
                   <option value="" disabled selected>Choose&hellip;</option>
                   <option value="Female">Female</option>
                   <option value="Male">Male</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
                 </select>
               </div>
 
@@ -166,7 +167,7 @@
       var lastname = document.getElementById("lastname").value.trim();
       var email = document.getElementById("email").value.trim();
       var phone = document.getElementById("phone").value.trim();
-      var gender = document.getElementById("gender").value;   /* "Female" or "Male" (required) */
+      var gender = document.getElementById("gender").value;   /* "Female", "Male" or "Prefer not to say" (a choice is required) */
       var dob = document.getElementById("dob").value;         /* "1995-06-15" (required) */
       var password = passInput.value;
       var confirm = document.getElementById("confirm").value;
@@ -184,7 +185,7 @@
         note.textContent = "Please enter a valid phone number.";
         return;
       }
-      if (gender !== "Female" && gender !== "Male") {
+      if (gender !== "Female" && gender !== "Male" && gender !== "Prefer not to say") {
         note.textContent = "Please choose your gender.";
         return;
       }
@@ -213,7 +214,7 @@
       var result = await sb.auth.signUp({
         email: email,
         password: password,
-        options: { data: { first_name: firstname, last_name: lastname, phone: phone, gender: gender, date_of_birth: dob } }
+        options: { data: { first_name: firstname, last_name: lastname, phone: phone, gender: (gender === "Prefer not to say" ? null : gender), date_of_birth: dob } }   /* "prefer not to say" is saved as empty */
       });
 
       if (result.error) {

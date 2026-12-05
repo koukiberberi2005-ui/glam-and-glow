@@ -75,6 +75,7 @@
                 <option value="">Choose…</option>
                 <option value="Female">Female</option>
                 <option value="Male">Male</option>
+                <option value="Prefer not to say">Prefer not to say</option>
               </select>
             </div>
             <div class="input-box">
@@ -207,8 +208,8 @@
       var gender = document.getElementById("gender").value;
       var dob = document.getElementById("dob").value;
 
-      /* same rules as the sign-up form: both are required */
-      if (gender !== "Female" && gender !== "Male") { note.textContent = "Please choose your gender."; return; }
+      /* same rules as the sign-up form: a gender choice and the date of birth are required */
+      if (gender !== "Female" && gender !== "Male" && gender !== "Prefer not to say") { note.textContent = "Please choose your gender."; return; }
       var tenYearsAgo = new Date(); tenYearsAgo.setFullYear(tenYearsAgo.getFullYear() - 10);
       if (!dob || dob < "1900-01-01" || new Date(dob + "T00:00:00") > tenYearsAgo) {
         note.textContent = dob ? "Please enter a valid date of birth." : "Please enter your date of birth.";
@@ -217,7 +218,7 @@
 
       /* age is worked out from the date of birth by the database */
       var result = await sb.from("customers")
-        .update({ first_name: first, last_name: last, phone_number: phone, gender: gender, date_of_birth: dob })
+        .update({ first_name: first, last_name: last, phone_number: phone, gender: (gender === "Prefer not to say" ? null : gender), date_of_birth: dob })
         .eq("customer_id", customer.customer_id);
 
       note.textContent = result.error ? errorMessage(result.error) : "Your details were saved.";
